@@ -27,18 +27,26 @@ module.exports = {
             autoDeploy: false,
             // gasPrice: 130000000000,
         },
-        sepolia: {
-            url: SEPOLIA_RPC_URL,
-            accounts: [PRIVATE_KEY],
-            chainId: 11155111,
-            blockConfirmations: 6,
-        },
-        mainnet: {
-            url: process.env.MAINNET_RPC_URL,
-            accounts: [PRIVATE_KEY],
-            chainId: 1,
-            blockConfirmations: 6,
-        },
+        // Live networks are added only when their values are set in .env,
+        // so that compile and test work from a fresh clone.
+        ...(SEPOLIA_RPC_URL &&
+            PRIVATE_KEY && {
+                sepolia: {
+                    url: SEPOLIA_RPC_URL,
+                    accounts: [PRIVATE_KEY],
+                    chainId: 11155111,
+                    blockConfirmations: 6,
+                },
+            }),
+        ...(process.env.MAINNET_RPC_URL &&
+            PRIVATE_KEY && {
+                mainnet: {
+                    url: process.env.MAINNET_RPC_URL,
+                    accounts: [PRIVATE_KEY],
+                    chainId: 1,
+                    blockConfirmations: 6,
+                },
+            }),
     },
     solidity: {
         compilers: [
