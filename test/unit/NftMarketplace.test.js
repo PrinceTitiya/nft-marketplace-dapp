@@ -139,10 +139,9 @@ const { developmentChains } = require("../../helper-hardhat-config")
             it("updates the price of item", async function(){
                 const updatedPrice = ethers.utils.parseEther("0.2")
                 await nftMarketplace.listItem(basicNft.address,TOKEN_ID,PRICE)
-                expect(
-                    await nftMarketplace.updateListing(
-                        basicNft.address, TOKEN_ID, updatedPrice)
-                ).to.emit("ItemListed")
+                await expect(
+                    nftMarketplace.updateListing(basicNft.address, TOKEN_ID, updatedPrice)
+                ).to.emit(nftMarketplaceContract, "ItemListed")
 
                 const listing = await nftMarketplace.getListing(basicNft.address, TOKEN_ID)
                 assert(listing.price.toString() == updatedPrice.toString())
