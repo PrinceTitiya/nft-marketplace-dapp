@@ -25,11 +25,9 @@ const { developmentChains } = require("../../helper-hardhat-config")
           
           describe("listItem", function () {
             it("emits an event after listing an item", async function () {
-                expect(await nftMarketplace.listItem(
-                    basicNft.address,
-                    TOKEN_ID,
-                    PRICE)
-                ).to.emit("ItemListed")
+                await expect(
+                    nftMarketplace.listItem(basicNft.address, TOKEN_ID, PRICE)
+                ).to.emit(nftMarketplaceContract, "ItemListed")
             })
 
             it("Item already listed", async function(){
